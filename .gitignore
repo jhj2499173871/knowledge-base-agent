@@ -1,0 +1,15 @@
+﻿# 密钥
+.env
+# 本地环境
+.venv/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+# 可重建的数据
+.chroma/
+reports/
+# 草稿与个人材料
+_archive_pilot/
+面试讲稿.md
+*.log

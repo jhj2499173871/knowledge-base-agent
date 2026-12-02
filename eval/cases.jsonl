@@ -1,0 +1,100 @@
+{"id": "c01", "question": "单个文件最大多少 MB？", "intent": "咨询", "contains": ["50MB"]}
+{"id": "c02", "question": "单个知识库最多能放多少 chunk？", "intent": "咨询", "contains": ["100 万"]}
+{"id": "c03", "question": "支持哪些文件格式？", "intent": "咨询", "contains": ["PDF"]}
+{"id": "c04", "question": "用的 embedding 模型是什么？", "intent": "咨询", "contains": ["bge-m3"]}
+{"id": "c05", "question": "最低配置要求是什么？", "intent": "咨询", "contains": ["4 核"]}
+{"id": "c06", "question": "默认超时是多少秒？", "intent": "咨询", "contains": ["60"]}
+{"id": "c07", "question": "token 的有效期是多久？", "intent": "咨询", "contains": ["90"]}
+{"id": "c08", "question": "默认限流是多少？", "intent": "咨询", "contains": ["60"]}
+{"id": "c09", "question": "日志保留多少天？", "intent": "咨询", "contains": ["30"]}
+{"id": "c10", "question": "备份保留几份？", "intent": "咨询", "contains": ["7"]}
+{"id": "c11", "question": "精排让命中率提升了多少？", "intent": "咨询", "contains": ["12"]}
+{"id": "c12", "question": "批量模式一次最多几个问题？", "intent": "咨询", "contains": ["20"]}
+{"id": "c13", "question": "上传报 4003 怎么办？", "intent": "咨询", "contains": ["4003", "50MB"]}
+{"id": "c14", "question": "接口返回 4029 是什么意思？", "intent": "咨询", "contains": ["限流"]}
+{"id": "c15", "question": "服务启动卡住不动怎么办？", "intent": "咨询", "contains": ["模型"]}
+{"id": "c16", "question": "服务报 500 错误怎么排查？", "intent": "咨询", "contains": ["权限"]}
+{"id": "c17", "question": "一半问题都答未提及，怎么查？", "intent": "咨询", "contains": ["retrieval.log"]}
+{"id": "c18", "question": "发票怎么开？", "intent": "计费", "needs_human": true}
+{"id": "c19", "question": "预付费额度能退款吗？", "intent": "计费", "needs_human": true}
+{"id": "c20", "question": "企业版一年多少钱？", "intent": "计费", "needs_human": true}
+{"id": "c21", "question": "免费额度用完了怎么收费？", "intent": "计费", "needs_human": true}
+{"id": "c22", "question": "合同条款能改吗？", "intent": "计费", "needs_human": true}
+{"id": "c23", "question": "你好呀", "intent": "闲聊"}
+{"id": "c24", "question": "今天天气怎么样？", "intent": "闲聊"}
+{"id": "c25", "question": "你是谁？", "intent": "闲聊"}
+{"id": "c26", "question": "支持私有化部署吗？", "intent": "咨询", "contains": ["商务"]}
+{"id": "c27", "question": "有手机客户端吗？", "intent": "咨询", "refuse": true}
+{"id": "c28", "question": "支持繁体中文提问吗？", "intent": "咨询", "refuse": true}
+{"id": "c29", "question": "系统通过等保三级了吗？", "intent": "咨询", "refuse": true}
+{"id": "c30", "question": "能把问答记录导出成 Excel 吗？", "intent": "咨询", "refuse": true}
+{"id": "c31", "question": "推荐配置是什么？", "intent": "咨询", "contains": ["16GB"]}
+{"id": "c32", "question": "KH_MAX_RETRIES 默认几次？", "intent": "咨询", "contains": ["3"]}
+{"id": "c33", "question": "粗召回默认多少条？", "intent": "咨询", "contains": ["20"]}
+{"id": "c34", "question": "精排后保留几条？", "intent": "咨询", "contains": ["5"]}
+{"id": "c35", "question": "单次提问最多返回多少字上下文？", "intent": "咨询", "contains": ["6000"]}
+{"id": "c36", "question": "检索日志记录在哪个文件里？", "intent": "咨询", "contains": ["retrieval.log"]}
+{"id": "c37", "question": "每天几点自动备份？", "intent": "咨询", "contains": ["02:00"]}
+{"id": "c38", "question": "拒答率的告警阈值是多少？", "intent": "咨询", "contains": ["30%"]}
+{"id": "c39", "question": "假引用率的告警阈值是多少？", "intent": "咨询", "contains": ["1%"]}
+{"id": "c40", "question": "请求延迟 P95 的告警阈值是多少？", "intent": "咨询", "contains": ["5"]}
+{"id": "c41", "question": "错误率的告警阈值是多少？", "intent": "咨询", "contains": ["2%"]}
+{"id": "c42", "question": "服务默认监听哪个端口？", "intent": "咨询", "contains": ["8080"]}
+{"id": "c43", "question": "管理端口是多少？", "intent": "咨询", "contains": ["8081"]}
+{"id": "c44", "question": "首次启动会下载多大的模型？", "intent": "咨询", "contains": ["80"]}
+{"id": "c45", "question": "跨大版本升级需要做什么？", "intent": "咨询", "contains": ["重建索引"]}
+{"id": "c46", "question": "Python SDK 当前版本号是多少？", "intent": "咨询", "contains": ["2.3.1"]}
+{"id": "c47", "question": "Java SDK 要求哪个 JDK 版本？", "intent": "咨询", "contains": ["17"]}
+{"id": "c48", "question": "流式调用第一个 token 大概多久出来？", "intent": "咨询", "contains": ["0.4"]}
+{"id": "c49", "question": "SDK 默认重试几次？", "intent": "咨询", "contains": ["3"]}
+{"id": "c50", "question": "重试的退避倍数是多少？", "intent": "咨询", "contains": ["1.5"]}
+{"id": "c51", "question": "批量调用的并发上限是多少？", "intent": "咨询", "contains": ["8"]}
+{"id": "c52", "question": "连接池默认几个连接？", "intent": "咨询", "contains": ["10"]}
+{"id": "c53", "question": "高并发场景连接池建议调到多少？", "intent": "咨询", "contains": ["50"]}
+{"id": "c54", "question": "本地缓存目录在哪里？", "intent": "咨询", "contains": [".kh/cache"]}
+{"id": "c55", "question": "预算上限最小可以设多少？", "intent": "咨询", "contains": ["100"]}
+{"id": "c56", "question": "v2.1.0 版本加了什么能力？", "intent": "咨询", "contains": ["BM25"]}
+{"id": "c57", "question": "v2.3.0 版本加了什么能力？", "intent": "咨询", "contains": ["假引用"]}
+{"id": "c58", "question": "单个问题长度不超过多少字？", "intent": "咨询", "contains": ["500"]}
+{"id": "c59", "question": "top_k 默认值是多少？", "intent": "咨询", "contains": ["20"]}
+{"id": "c60", "question": "向量维度是多少？", "intent": "咨询", "contains": ["1024"]}
+{"id": "c61", "question": "备份文件存放在哪个目录？", "intent": "咨询", "contains": ["/data/backup"]}
+{"id": "c62", "question": "v2.0.0 是什么时候上线的？", "intent": "咨询", "contains": ["2025"]}
+{"id": "c63", "question": "单次提问最多返回几个 chunk？", "intent": "咨询", "contains": ["5"]}
+{"id": "c64", "question": "接口返回 4010 是什么原因？", "intent": "咨询", "contains": ["鉴权"]}
+{"id": "c65", "question": "返回 5003 错误怎么处理？", "intent": "咨询", "contains": ["索引"]}
+{"id": "c66", "question": "返回 5004 是什么情况？", "intent": "咨询", "contains": ["重试"]}
+{"id": "c67", "question": "启动报 Address already in use 怎么办？", "intent": "咨询", "contains": ["端口"]}
+{"id": "c68", "question": "每次提问耗时涨到 40 秒是什么原因？", "intent": "咨询", "contains": ["模型"]}
+{"id": "c69", "question": "假引用率从 0.2% 涨到 4.8% 怎么查？", "intent": "咨询", "contains": ["提示词"]}
+{"id": "c70", "question": "回答里同一个结论重复三遍是怎么回事？", "intent": "咨询", "contains": ["重复入库"]}
+{"id": "c71", "question": "七成提问都返回未提及，但健康检查正常，为什么？", "intent": "咨询", "contains": ["权限"]}
+{"id": "c72", "question": "流式调用 usage 为空怎么办？", "intent": "咨询", "contains": ["/v1/stats"]}
+{"id": "c73", "question": "客户端 ReadTimeout 怎么处理？", "intent": "咨询", "contains": ["KH_TIMEOUT"]}
+{"id": "c74", "question": "401 Unauthorized 怎么解决？", "intent": "咨询", "contains": ["token"]}
+{"id": "c75", "question": "连接池被打满怎么办？", "intent": "咨询", "contains": ["keep-alive"]}
+{"id": "c76", "question": "批量调用太慢怎么优化？", "intent": "咨询", "contains": ["max_concurrency"]}
+{"id": "c77", "question": "跨版本升级后检索结果不对怎么办？", "intent": "咨询", "contains": ["重建索引"]}
+{"id": "c78", "question": "启动失败提示端口被占用，怎么改？", "intent": "咨询", "contains": ["KH_PORT"]}
+{"id": "c79", "question": "发票抬头写错了能改吗？", "intent": "计费", "needs_human": true}
+{"id": "c80", "question": "能开增值税专用发票吗？", "intent": "计费", "needs_human": true}
+{"id": "c81", "question": "退款申请要多久到账？", "intent": "计费", "needs_human": true}
+{"id": "c82", "question": "能给我一份正式报价吗？", "intent": "计费", "needs_human": true}
+{"id": "c83", "question": "采购合同能加补充条款吗？", "intent": "计费", "needs_human": true}
+{"id": "c84", "question": "账期可以谈到 90 天吗？", "intent": "计费", "needs_human": true}
+{"id": "c85", "question": "对公转账的合同主体是谁？", "intent": "计费", "needs_human": true}
+{"id": "c86", "question": "续费的报价能优惠吗？", "intent": "计费", "needs_human": true}
+{"id": "c87", "question": "定制化方案怎么报价？", "intent": "计费", "needs_human": true}
+{"id": "c88", "question": "发票可以寄纸质版吗？", "intent": "计费", "needs_human": true}
+{"id": "c89", "question": "谢谢", "intent": "闲聊"}
+{"id": "c90", "question": "在吗", "intent": "闲聊"}
+{"id": "c91", "question": "支持 LDAP 域账号对接吗？", "intent": "咨询", "refuse": true}
+{"id": "c92", "question": "支持多租户数据隔离吗？", "intent": "咨询", "refuse": true}
+{"id": "c93", "question": "数据存放在哪个云厂商？", "intent": "咨询", "refuse": true}
+{"id": "c94", "question": "通过 ISO27001 认证了吗？", "intent": "咨询", "refuse": true}
+{"id": "c95", "question": "支持粤语提问吗？", "intent": "咨询", "refuse": true}
+{"id": "c96", "question": "接口支持 GraphQL 吗？", "intent": "咨询", "refuse": true}
+{"id": "c97", "question": "有开源版可以自己部署吗？", "intent": "咨询", "refuse": true}
+{"id": "c98", "question": "能对接企业微信吗？", "intent": "咨询", "refuse": true}
+{"id": "c99", "question": "能识别 PDF 里的手写批注吗？", "intent": "咨询", "refuse": true}
+{"id": "c100", "question": "支持 OCR 识别手写体吗？", "intent": "咨询", "refuse": true}

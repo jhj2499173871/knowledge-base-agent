@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识库 Agent</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --line:#e5e7eb; --ink:#1f2430; --muted:#6b7280; --accent:#4f46e5; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 15px/1.65 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 12px;
+          padding: 16px; margin-bottom: 14px; }
+  textarea { width:100%; min-height: 68px; resize: vertical; border:1px solid var(--line);
+             border-radius: 8px; padding: 10px 12px; font: inherit; outline:none; }
+  textarea:focus { border-color: var(--accent); }
+  .row { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap: wrap; }
+  button { border:0; border-radius: 8px; padding: 9px 16px; font: inherit; cursor:pointer;
+           background: var(--accent); color:#fff; }
+  button:disabled { opacity:.55; cursor: default; }
+  .chip { border:1px solid var(--line); background:#fff; color:var(--muted);
+          border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor:pointer; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .meta { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted);
+          margin-bottom:10px; }
+  .tag { background:#eef2ff; color:#4338ca; border-radius:6px; padding:2px 8px; font-size:12px; }
+  .tag.warn { background:#fef2f2; color:#b91c1c; }
+  .answer { white-space: pre-wrap; }
+  .sources { margin: 10px 0 0; padding: 0; list-style:none; font-size:13px; color:var(--muted); }
+  .sources li { padding: 3px 0; }
+  .sources li::before { content:"↳ "; color:#9ca3af; }
+  .hint { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>知识库 Agent</h1>
+  <div class="sub">意图路由 · 混合检索 · 带引用回答 · 自检重答</div>
+
+  <div class="card">
+    <textarea id="q" placeholder="问点内部文档里的事，比如：单个文件最大多少 MB？"></textarea>
+    <div class="row">
+      <button id="go">提问</button>
+      <button id="new" style="background:#fff;color:var(--muted);border:1px solid var(--line)">新会话</button>
+      <span class="hint" id="status"></span>
+    </div>
+    <div class="row">
+      <span class="chip">单个文件最大多少 MB？</span>
+      <span class="chip">上传报 4003 怎么办？</span>
+      <span class="chip">发票怎么开？</span>
+      <span class="chip">你好呀</span>
+    </div>
+  </div>
+
+  <div class="card" id="result" style="display:none">
+    <div class="meta">
+      <span>意图：<b id="intent">-</b></span>
+      <span>耗时：<b id="secs">-</b>s</span>
+      <span>轮次：<b id="turns">-</b></span>
+      <span id="human" class="tag warn" style="display:none">建议转人工</span>
+    </div>
+    <div class="answer" id="answer"></div>
+    <ul class="sources" id="sources"></ul>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+// 同一个 sessionId = 同一段对话；换 id 就是新会话
+let sid = localStorage.getItem("sid");
+if (!sid) { sid = crypto.randomUUID(); localStorage.setItem("sid", sid); }
+
+const ask = async () => {
+  const q = $("q").value.trim();
+  if (!q) return;
+  $("go").disabled = true;
+  $("status").textContent = "思考中…";
+  try {
+    const r = await fetch("/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: q, session_id: sid})
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    $("result").style.display = "block";
+    $("intent").textContent = d.intent || "-";
+    $("secs").textContent = d.seconds;
+    $("turns").textContent = d.turns;
+    $("human").style.display = d.needs_human ? "inline-block" : "none";
+    $("answer").textContent = d.answer || "（空）";
+    $("sources").innerHTML = (d.sources || []).map(s => `<li>${s}</li>`).join("");
+  } catch (e) {
+    $("result").style.display = "block";
+    $("answer").textContent = "出错了：" + e.message;
+    $("sources").innerHTML = "";
+  } finally {
+    $("go").disabled = false;
+    $("status").textContent = "";
+  }
+};
+$("go").onclick = ask;
+$("new").onclick = () => {
+  sid = crypto.randomUUID();
+  localStorage.setItem("sid", sid);
+  $("result").style.display = "none";
+  $("q").value = "";
+  $("q").focus();
+};
+$("q").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask();
+});
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  $("q").value = c.textContent;
+  ask();
+});
+</script>
+</body>
+</html>
